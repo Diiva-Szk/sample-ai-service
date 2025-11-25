@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Diiva - エンジニアのための厳選コーヒー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+        
+        * {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        
+        .tech-accent {
+            color: #ff2d4a;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 45, 74, 0.2);
+        }
+        
+        .code-block {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            border-left: 3px solid #ff2d4a;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 45, 74, 0.3);
+        }
+        
+        .quantity-input {
+            width: 100%;
+        }
+        
+        .quantity-input input {
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .quantity-input input:focus {
+            border-color: #ff2d4a;
+            box-shadow: 0 0 0 2px rgba(255, 45, 74, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-100">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-black/95 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="serif-title text-2xl font-bold glow-text">
+                    ☕ Diiva
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#concept" class="text-gray-300 hover:text-red-500 transition">コンセプト</a>
+                    <a href="#coffee" class="text-gray-300 hover:text-red-500 transition">コーヒー</a>
+                    <a href="#shop" class="text-gray-300 hover:text-red-500 transition">ショッピング</a>
+                    <button class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded transition" onclick="toggleCart()">
+                        🛒 カート
+                    </button>
+                </div>
+                <button class="md:hidden text-gray-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-20 hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-96 h-96 bg-red-600 rounded-full mix-blend-screen blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-gray-700 rounded-full mix-blend-screen blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="space-y-8">
+                    <p class="text-red-500 text-sm font-mono font-semibold tracking-wider">
+                        &gt; coffee_shop_diiva.init()
+                    </p>
+                    <h1 class="serif-title text-6xl md:text-7xl font-bold text-white leading-tight">
+                        Code & <span class="tech-accent">Coffee</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 leading-relaxed">
+                        エンジニアの集中力と創造性を支える、世界各地から厳選したスペシャリティコーヒー。完璧なコードは完璧な一杯から始まる。
+                    </p>
+                    <div class="code-block p-6 rounded text-sm text-green-400 font-mono max-w-md">
+                        <div>const quality = "Premium";</div>
+                        <div>const roast = "Perfect";</div>
+                        <div className="text-red-500">if</div>
+                        <div> (engineer.needsCoffee) {</div>
+                        <div className="ml-4">buyFrom("Diiva");</div>
+                        <div>}</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg transition duration-300 shadow-lg shadow-red-600/50">
+                            今すぐ購入
+                        </button>
+                        <button class="border-2 border-red-600 text-red-500 hover:bg-red-600/10 font-bold py-4 px-8 rounded-lg transition duration-300">
+                            詳しく見る
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-red-600 to-red-900 rounded-2xl opacity-20 blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=600&h=600&fit=crop" alt="プレミアムコーヒー" class="relative w-full rounded-2xl shadow-2xl shadow-red-600/50 object-cover h-96">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-red-500 text-sm font-mono font-semibold tracking-wider mb-4">
+                    &gt; about_us.philosophy
+                </p>
+                <h2 class="serif-title text-5xl font-bold text-white mb-6">
+                    エンジニアのための<span class="tech-accent">こだわり</span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="group card-hover bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700 hover:border-red-600">
+                    <div class="w-14 h-14 bg-red-600/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-red-600/40 transition">
+                        <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">プレミアム品質</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        世界各地の農園から厳選した豆のみを使用。焙煎は常に完璧に。一杯のコーヒーで最高の集中力を。
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="group card-hover bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700 hover:border-red-600">
+                    <div class="w-14 h-14 bg-red-600/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-red-600/40 transition">
+                        <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a1 1 0 001 1h14a1 1 0 001-1V6a2 2 0 00-2-2H4zm0 2h12v4H4V6z" clip-rule="evenodd"></path>
+                            <path d="M4 12a1 1 0 00-1 1v2a2 2 0 002 2h12a2 2 0 002-2v-2a1 1 0 10-2 0v2H4v-2a1 1 0 00-1-1z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">開発者向け</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        デバッグセッション、オールナイター開発、深い思考の時間に。シーンに合わせた最適な一杯をセレクト。
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="group card-hover bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700 hover:border-red-600">
+                    <div class="w-14 h-14 bg-red-600/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-red-600/40 transition">
+                        <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">コミュニティ</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        エンジニアのためのコーヒーコミュニティ。同じ志を持つ開発者たちとのつながりを。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Showcase Section -->
+    <section id="coffee" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-red-500 text-sm font-mono font-semibold tracking-wider mb-4">
+                    &gt; coffee.catalog.list()
+                </p>
+                <h2 class="serif-title text-5xl font-bold text-white mb-6">
+                    シーンに合わせた<span class="tech-accent">コーヒー</span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Coffee Card 1 -->
+                <div class="card-hover bg-gradient-to-br from-gray-900 to-black rounded-xl overflow-hidden border border-gray-800 hover:border-red-600">
+                    <div class="relative h-64 overflow-hidden bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&h=400&fit=crop" alt="Early Morning Espresso" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            定番
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Early Morning</h3>
+                        <p class="text-red-500 font-semibold mb-2">Espresso Blend</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            朝の開発タイムに。クリアな目覚めと集中力を呼び起こす、フルボディの深い一杯。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-white">¥1,200</span>
+                            <button onclick="addToCart('Early Morning', 1200)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                                追加
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coffee Card 2 -->
+                <div class="card-hover bg-gradient-to-br from-gray-900 to-black rounded-xl overflow-hidden border border-gray-800 hover:border-red-600">
+                    <div class="relative h-64 overflow-hidden bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=500&h=400&fit=crop" alt="Deep Focus" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            人気
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Deep Focus</h3>
+                        <p class="text-red-500 font-semibold mb-2">Single Origin - Ethiopia</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            複雑なタスクに挑む時間に。エチオピア産豆の華やかな香りで、創造性を刺激する。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-white">¥1,500</span>
+                            <button onclick="addToCart('Deep Focus', 1500)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                                追加
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coffee Card 3 -->
+                <div class="card-hover bg-gradient-to-br from-gray-900 to-black rounded-xl overflow-hidden border border-gray-800 hover:border-red-600">
+                    <div class="relative h-64 overflow-hidden bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&h=400&fit=crop" alt="Night Mode" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            限定
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Night Mode</h3>
+                        <p class="text-red-500 font-semibold mb-2">Dark Roast - Colombia</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            オールナイター開発に。コロンビア産豆の力強さで、夜通しの集中力をサポート。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-white">¥1,800</span>
+                            <button onclick="addToCart('Night Mode', 1800)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                                追加
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Section -->
+    <section id="shop" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Product List -->
+                <div class="lg:col-span-2">
+                    <div class="text-center mb-16">
+                        <p class="text-red-500 text-sm font-mono font-semibold tracking-wider mb-4">
+                            &gt; shop.browse_products()
+                        </p>
+                        <h2 class="serif-title text-5xl font-bold text-white">
+                            全商品から<span class="tech-accent">選ぶ</span>
+                        </h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Product Item 1 -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-900 p-6 rounded-lg border border-gray-700 hover:border-red-600 transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Premium Blend</h4>
+                                    <p class="text-gray-400 text-sm">ブレンド | 200g</p>
+                                </div>
+                                <span class="text-xl font-bold text-red-500">¥980</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-4">
+                                複数の産地の豆をブレンドした、バランスの取れた一品。毎日のコーヒーに最適。
+                            </p>
+                            <button onclick="addToCart('Premium Blend', 980)" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded transition">
+                                カートに追加
+                            </button>
+                        </div>
+                        
+                        <!-- Product Item 2 -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-900 p-6 rounded-lg border border-gray-700 hover:border-red-600 transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Kenya AA</h4>
+                                    <p class="text-gray-400 text-sm">シングルオリジン | 250g</p>
+                                </div>
+                                <span class="text-xl font-bold text-red-500">¥2,100</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-4">
+                                ケニア産の最高等級豆。柑橘系の香りと爽やかさが特徴の贅沢な一杯。
+                            </p>
+                            <button onclick="addToCart('Kenya AA', 2100)" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded transition">
+                                カートに追加
+                            </button>
+                        </div>
+                        
+                        <!-- Product Item 3 -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-900 p-6 rounded-lg border border-gray-700 hover:border-red-600 transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Brazil Santos</h4>
+                                    <p class="text-gray-400 text-sm">シングルオリジン | 250g</p>
+                                </div>
+                                <span class="text-xl font-bold text-red-500">¥1,900</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-4">
+                                ブラジル産の定番。チョコレートのような甘さと深いボディが特徴。
+                            </p>
+                            <button onclick="addToCart('Brazil Santos', 1900)" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded transition">
+                                カートに追加
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shopping Cart -->
+                <div class="lg:col-span-1">
+                    <div id="cart-section" class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700 sticky top-24">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-white">🛒 カート</h3>
+                            <button onclick="clearCart()" class="text-gray-400 hover:text-red-500 transition text-sm">
+                                クリア
+                            </button>
+                        </div>
+                        
+                        <div id="cart-items" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                            <p class="text-gray-400 text-center py-8">
+                                まだ商品は追加されていません
+                            </p>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4 space-y-3">
+                            <div class="flex justify-between text-gray-300">
+                                <span>小計</span>
+                                <span id="subtotal">¥0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-300">
+                                <span>送料</span>
+                                <span id="shipping">¥500</span>
+                            </div>
+                            <div class="bg-red-600/20 border border-red-600/50 rounded p-3 text-center">
+                                <p class="text-gray-400 text-sm mb-1">合計</p>
+                                <p class="text-3xl font-bold text-red-500" id="total">¥500</p>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg mt-6 transition">
+                            チェックアウト
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-gray-900 via-red-900/20 to-gray-900 border-t border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-red-500 text-sm font-mono font-semibold tracking-wider mb-4">
+                &gt; join_community.now()
+            </p>
+            <h2 class="serif-title text-4xl font-bold text-white mb-4">
+                エンジニアコミュニティへ参加
+            </h2>
+            <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+                最新のコーヒー情報、開発者向けのイベント、特別割引が受け取れるメーリングリストに登録してください。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="your.email@dev.com" class="flex-1 px-4 py-3 rounded bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:border-red-500 focus:outline-none">
+                <button class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded transition">
+                    登録
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="serif-title text-xl font-bold text-white mb-4">☕ Diiva</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        エンジニアのための厳選コーヒー販売サイト。コードと同じように丁寧に選ばれた一杯。
+                    </p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold text-white mb-4">ショップ</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#shop" class="hover:text-red-500 transition">商品一覧</a></li>
+                        <li><a href="#coffee" class="hover:text-red-500 transition">コーヒーガイド</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">ギフト</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold text-white mb-4">SNS</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-red-500 transition">Twitter</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">Instagram</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">GitHub</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold text-white mb-4">サポート</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-red-500 transition">お問い合わせ</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">利用規約</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">プライバシー</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                        &copy; 2024 Coffee Shop Diiva. All rights reserved.
+                    </p>
+                    <p class="text-gray-500 text-sm font-mono">
+                        $ git commit -m "Perfect coffee is just a click away"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Toggle Modal (hidden by default) -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/50 z-40 md:hidden flex items-end">
+        <div class="w-full bg-gray-900 rounded-t-2xl p-6 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">🛒 カート</h3>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-red-500">
+                    ✕
+                </button>
+            </div>
+            <div id="modal-cart-items" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        let cart = [];
+        
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCart();
+            showNotification(`${name} をカートに追加しました`);
+        }
+        
+        function clearCart() {
+            cart = [];
+            updateCart();
+        }
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const modalCartItems = document.getElementById('modal-cart-items');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400 text-center py-8">まだ商品は追加されていません</p>';
+                modalCartItems.innerHTML = '<p class="text-gray-400 text-center py-8">まだ商品は追加されていません</p>';
+            } else {
+                const cartHTML = cart.map((item, index) => `
+                    <div class="bg-gray-900 p-3 rounded border border-gray-700 flex justify-between items-center">
+                        <div>
+                            <p class="text-white font-semibold text-sm">${item.name}</p>
+                            <p class="text-gray-400 text-xs">¥${item.price} × ${item.quantity}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-sm">削除</button>
+                    </div>
+                `).join('');
+                cartItems.innerHTML = cartHTML;
+                modalCartItems.innerHTML = cartHTML;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = cart.length > 0 ? 500 : 0;
+            const total = subtotal + shipping;
+            
+            document.getElementById('subtotal').textContent = `¥${subtotal}`;
+            document.getElementById('shipping').textContent = `¥${shipping}`;
+            document.getElementById('total').textContent = `¥${total}`;
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+        
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-6 right-6 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-pulse';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

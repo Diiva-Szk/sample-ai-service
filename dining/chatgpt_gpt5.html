@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dining Diiva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-beige-50 text-gray-800 font-sans">
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center bg-[url('https://placehold.co/1200x800?text=Dining+Diiva')] bg-cover bg-center">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative z-10 text-center text-white px-6">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4">体に優しい、グルテンフリー創作料理</h1>
+      <p class="text-lg md:text-2xl mb-6">半地下の隠れ家で、心も体も満たされるひとときを。</p>
+      <a href="#reserve" class="inline-block bg-white text-gray-900 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-gray-100 transition">予約する</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-6">Dining Diiva について</h2>
+      <p class="text-lg leading-relaxed text-gray-700">Dining Diivaは、グルテンフリーにこだわった体に優しい創作料理を提供する半地下の隠れ家レストランです。30〜40代の働く女性や、小麦アレルギーの方々にも安心して楽しんでいただけるよう、自然素材を活かした温かみのある料理をご用意しています。</p>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-16 bg-beige-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">おすすめメニュー</h2>
+      <div class="grid gap-8 md:grid-cols-3">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <img src="https://placehold.co/400x250?text=Menu+1" class="w-full object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">季節野菜のグルテンフリープレート</h3>
+            <p class="text-gray-600 text-sm">旬の野菜を贅沢に使ったヘルシーで美味しい一皿です。</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <img src="https://placehold.co/400x250?text=Menu+2" class="w-full object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">香草香るチキンステーキ</h3>
+            <p class="text-gray-600 text-sm">グルテンフリーソースと共に香ばしく焼き上げました。</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <img src="https://placehold.co/400x250?text=Menu+3" class="w-full object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">米粉パスタの特製ボロネーゼ</h3>
+            <p class="text-gray-600 text-sm">小麦不使用の米粉麺で作る、濃厚で満足感のあるパスタ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Info -->
+  <section id="info" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-3xl font-bold mb-6">店舗情報</h2>
+        <ul class="space-y-3 text-gray-700">
+          <li><strong>住所：</strong> 東京都渋谷区〇〇 1-2-3 半地下</li>
+          <li><strong>営業時間：</strong> 11:00〜15:00 / 17:00〜22:00</li>
+          <li><strong>定休日：</strong> 火曜日</li>
+        </ul>
+      </div>
+      <div>
+        <div class="w-full h-64 bg-gray-200 flex items-center justify-center rounded-xl">
+          Google Map 埋め込みスペース
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-beige-200 py-8 text-center text-gray-700">
+    <div class="flex justify-center space-x-6 mb-4">
+      <a href="#" class="hover:opacity-75">Instagram</a>
+      <a href="#" class="hover:opacity-75">Twitter</a>
+      <a href="#" class="hover:opacity-75">Facebook</a>
+    </div>
+    <p class="text-sm">&copy; 2025 Dining Diiva. All rights reserved.</p>
+  </footer>
+</body>
+</html>
